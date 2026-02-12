@@ -1,0 +1,13 @@
+[project]
+name = "yet-another-data-gen"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "arbalister>=0.2.1",
+    "datafusion>=51.0.0",
+    "faker>=40.4.0",
+    "jupyterlab>=4.5.4",
+    "pyarrow>=23.0.0",
+]
