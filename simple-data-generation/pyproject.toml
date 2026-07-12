@@ -1,7 +1,11 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "yet-another-data-gen"
 version = "0.1.0"
-description = "Add your description here"
+description = "High-performance synthetic data generator — fake profiles and massive coordinate-grid tables in Parquet / CSV / JSON."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -11,3 +15,9 @@ dependencies = [
     "jupyterlab>=4.5.4",
     "pyarrow>=23.0.0",
 ]
+
+[project.scripts]
+yet-another-data-gen = "yet_another_data_gen.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/yet_another_data_gen"]

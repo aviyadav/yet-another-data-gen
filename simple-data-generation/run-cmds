@@ -1,4 +1,21 @@
-1. Single command - Generate one table to a single file:
+# ── New entry point (after refactor) ──────────────────────────────────
+# Install the package in editable mode first:
+uv sync
+
+# Then use the registered console script:
+yet-another-data-gen single -o output.parquet --num-rows 5000
+
+# Or via python -m:
+uv run python -m yet_another_data_gen single -o output.parquet --num-rows 5000
+
+# ── Legacy wrapper (still works) ──────────────────────────────────────
+uv run generate.py single -o output.parquet --num-rows 5000
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# 1. Single command — Generate one table to a single file
+# ═══════════════════════════════════════════════════════════════════════
+
 uv run generate.py single -o output.parquet --num-rows 5000
 
 uv run generate.py single -o data.csv -t csv --num-rows 1000
@@ -10,7 +27,10 @@ uv run generate.py single -o data.json -t json --num-rows 5000
 # Disable multiprocessing for small datasets
 uv run generate.py single -o data.parquet --num-rows 1000 --no-multiprocessing
 
-2. Batch command - Generate the same data to multiple files:
+
+# ═══════════════════════════════════════════════════════════════════════
+# 2. Batch command — Generate the same data to multiple files
+# ═══════════════════════════════════════════════════════════════════════
 
 uv run generate.py batch -o data1.parquet -o data2.csv -o data3.json --num-rows 1000
 
@@ -19,9 +39,11 @@ uv run generate.py batch --output-file out.parquet --output-file out.json --num-
 uv run generate.py batch -o file1.parquet -o file2.parquet --num-rows 10000
 
 
-3. Coordinate command - Generate a coordinate table (must be parquet):
+# ═══════════════════════════════════════════════════════════════════════
+# 3. Coordinate command — Generate a coordinate table (must be parquet)
+# ═══════════════════════════════════════════════════════════════════════
 
-# Fast: uses all CPU cores (24 processes in parallel)
+# Fast: uses all CPU cores in parallel
 uv run generate.py coordinate -o coordinates.parquet --num-rows 10000000 --num-cols 1000 --chunk-size 100000
 
 # Custom chunk size for memory optimization
@@ -29,4 +51,3 @@ uv run generate.py coordinate --output-file coords.parquet --num-rows 5000000 --
 
 # Disable multiprocessing (slower but uses less memory)
 uv run generate.py coordinate -o large_coords.parquet --num-rows 1000000 --num-cols 1000 --no-multiprocessing
-
